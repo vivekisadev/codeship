@@ -110,6 +110,13 @@ export async function POST(req: Request) {
       );
     }
 
+    if (user.isPaused) {
+      return NextResponse.json(
+        { success: true, message: "Autoship paused. Submission ignored." },
+        { headers: getCorsHeaders(req) }
+      );
+    }
+
     // Idempotent Check
     const codeHash = crypto.createHash("sha256").update(code + titleSlug).digest("hex");
     const existing = await prisma.submission.findFirst({

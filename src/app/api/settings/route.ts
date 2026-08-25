@@ -15,6 +15,7 @@ export async function GET(req: Request) {
     select: {
       targetRepo: true,
       autoLinkedIn: true,
+      isPaused: true,
       accounts: {
         select: {
           provider: true
@@ -38,13 +39,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const { targetRepo, autoLinkedIn } = await req.json();
+  const { targetRepo, autoLinkedIn, isPaused } = await req.json();
 
   const user = await prisma.user.update({
     where: { email: session.user.email },
     data: {
       targetRepo,
-      autoLinkedIn
+      autoLinkedIn,
+      isPaused
     }
   });
 

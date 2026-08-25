@@ -49,6 +49,7 @@ model User {
   targetRepo    String?
   autoTweet     Boolean   @default(false)
   autoLinkedIn  Boolean   @default(false)
+  isPaused      Boolean   @default(false)
   submissions   Submission[]
 }
 

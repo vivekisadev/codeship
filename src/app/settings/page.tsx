@@ -22,6 +22,7 @@ export default function SettingsPage() {
   const [showInstallModal, setShowInstallModal] = useState(false);
   const [autoLinkedIn, setAutoLinkedIn] = useState(false);
   const [linkedinConnected, setLinkedinConnected] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export default function SettingsPage() {
             setTargetRepo(data.targetRepo || "");
             setAutoLinkedIn(data.autoLinkedIn || false);
             setLinkedinConnected(data.linkedinConnected || false);
+            setIsPaused(data.isPaused || false);
           }
         });
 
@@ -70,7 +72,7 @@ export default function SettingsPage() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ targetRepo, autoLinkedIn }),
+      body: JSON.stringify({ targetRepo, autoLinkedIn, isPaused }),
     });
 
     setSaving(false);
@@ -332,6 +334,36 @@ export default function SettingsPage() {
                     </option>
                   ))}
                 </select>
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "16px",
+                  background: "var(--background)",
+                  border: "1px solid var(--border-subtle)",
+                  borderRadius: "var(--radius-md)",
+                  marginTop: "8px",
+                }}
+              >
+                <div>
+                  <h4 style={{ fontSize: "0.875rem", fontWeight: "600", marginBottom: "4px" }}>
+                    Pause Autoship
+                  </h4>
+                  <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)" }}>
+                    Temporarily stop syncing LeetCode submissions to GitHub.
+                  </p>
+                </div>
+                <label className="toggle-switch">
+                  <input
+                    type="checkbox"
+                    checked={isPaused}
+                    onChange={(e) => setIsPaused(e.target.checked)}
+                  />
+                  <span className="slider"></span>
+                </label>
               </div>
 
               <div

@@ -15,7 +15,7 @@ Built with **Next.js (App Router)** and **TypeScript**, prioritizing modern Reac
   - **`api/`**: Backend endpoints handling OAuth callbacks, GitHub REST API interactions, and the primary webhook that receives submissions from the extension.
   - **`dashboard/` & `settings/`**: Protected routes where users manage their social connections, repository targets, and view their history.
 - **`src/components/`**: Reusable UI components. Leverages **Framer Motion** for fluid animations and **Lucide React** for iconography.
-- **Database (Prisma & PostgreSQL)**: Uses Prisma ORM to interact with a PostgreSQL database (hosted via Supabase). The `schema.prisma` file defines relations for `User`, `Account` (OAuth tokens), `Submission` history, and `Report`s.
+- **Database (Prisma & PostgreSQL)**: Uses Prisma ORM with the `@prisma/adapter-pg` driver adapter to interact with a PostgreSQL database (hosted on **Neon DB**). The `schema.prisma` file defines relations for `User`, `Account` (OAuth tokens), `Submission` history, and `Report`s.
 - **Authentication**: Managed via **NextAuth.js**, which securely handles OAuth flows to acquire GitHub Personal Access Tokens (PATs) and social media publishing tokens.
 
 ### 2. Chrome Extension (`chrome-extension/`)
