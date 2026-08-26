@@ -356,13 +356,21 @@ export default function SettingsPage() {
                     Temporarily stop syncing LeetCode submissions to GitHub.
                   </p>
                 </div>
-                <label className="toggle-switch">
-                  <input
-                    type="checkbox"
-                    checked={isPaused}
-                    onChange={(e) => setIsPaused(e.target.checked)}
-                  />
-                  <span className="slider"></span>
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    cursor: "pointer",
+                  }}
+                >
+                  <div className="switch">
+                    <input
+                      type="checkbox"
+                      checked={isPaused}
+                      onChange={(e) => setIsPaused(e.target.checked)}
+                    />
+                    <span className="slider round"></span>
+                  </div>
                 </label>
               </div>
 
