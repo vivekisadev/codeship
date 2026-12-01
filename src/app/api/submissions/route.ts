@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import prisma from "@/lib/db";
+import { upsertTopThreeSolution } from "@/lib/similarity";
 import crypto from "crypto";
 
 const getCorsHeaders = (req: Request) => {
@@ -133,6 +134,7 @@ export async function POST(req: Request) {
 
     let finalTitle = title;
     let problemContent = "";
+    let problemDifficulty = "Medium";
     
     try {
       const query = `
@@ -155,6 +157,7 @@ export async function POST(req: Request) {
       
       if (question) {
         finalTitle = `${question.questionFrontendId}. ${question.title}`;
+        if (question.difficulty) problemDifficulty = question.difficulty;
         const diffColor = question.difficulty === 'Easy' ? '#00b8a3' : question.difficulty === 'Medium' ? '#ffc01e' : '#ff375f';
         const diffHtml = `<h3><span style="color:${diffColor}">${question.difficulty}</span></h3>`;
         problemContent = `<h2><a href="https://leetcode.com/problems/${titleSlug}">${finalTitle}</a></h2>\n${diffHtml}\n<hr>\n${question.content}`;
@@ -193,6 +196,23 @@ export async function POST(req: Request) {
         memory: memory
       }
     });
+
+    // 3b. Update Problem & Top-3 Most Effective Solutions (with similarity clustering)
+    try {
+      await upsertTopThreeSolution(prisma, {
+        titleSlug,
+        title: finalTitle,
+        difficulty: problemDifficulty,
+        userId: user.id,
+        authorName: user.name || email.split("@")[0],
+        language,
+        code,
+        runtime,
+        memory,
+      });
+    } catch (simErr) {
+      console.error("Top-3 Similarity Update Error:", simErr);
+    }
 
     // 4. Generate and Push Root Stats README
     const allSubmissions = await prisma.submission.findMany({

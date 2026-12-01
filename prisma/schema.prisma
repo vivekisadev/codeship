@@ -94,3 +94,37 @@ model Testimonial {
   avatar    String
   createdAt DateTime @default(now())
 }
+
+model Problem {
+  id            String        @id @default(cuid())
+  titleSlug     String        @unique
+  title         String
+  difficulty    String        @default("Medium")
+  totalAccepted Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  topSolutions  TopSolution[]
+}
+
+model TopSolution {
+  id               String   @id @default(cuid())
+  problemId        String
+  userId           String?
+  authorName       String   @default("Codeship User")
+  language         String
+  code             String   @db.Text
+  normalizedHash   String
+  similarityCount  Int      @default(1)
+  runtimeMs        Float    @default(9999)
+  memoryMb         Float    @default(9999)
+  runtimeLabel     String?
+  memoryLabel      String?
+  performanceScore Float    @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@unique([problemId, normalizedHash])
+  @@index([problemId, performanceScore])
+}

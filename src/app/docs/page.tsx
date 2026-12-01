@@ -131,7 +131,19 @@ export default function DocsPage() {
                   <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "var(--foreground)", color: "var(--background)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>3</div>
                   <div>
                     <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>GitHub API Commits</h3>
-                    <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem" }}>Our backend utilizes your encrypted Personal Access Token (PAT) to interact with the GitHub REST API, creating or updating files with precision.</p>
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem" }}>Our backend utilizes your encrypted OAuth token to interact with the GitHub REST API, creating or updating files with precision.</p>
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", gap: "16px", alignItems: "flex-start", padding: "16px", background: "rgba(0,0,0,0.2)", borderRadius: "16px", border: "1px solid var(--border-subtle)" }}>
+                  <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "var(--foreground)", color: "var(--background)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "bold", flexShrink: 0 }}>4</div>
+                  <div>
+                    <h3 style={{ fontWeight: "600", marginBottom: "8px" }}>Solution Similarity & Top-3 Ranking</h3>
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem" }}>
+                      Every accepted submission is normalized and checked against existing patterns using SHA-256 structural hashing and 3-shingle token Jaccard similarity (≥ 85%). Identical or similar approaches are clustered together, while the{" "}
+                      <Link href="/problems" style={{ color: "var(--text-primary)", textDecoration: "underline" }}>Problems Library</Link>{" "}
+                      retains the Top 3 highest-performing solutions ranked by runtime and memory efficiency—automatically notifying authors on their Dashboard when featured.
+                    </p>
                   </div>
                 </div>
               </div>

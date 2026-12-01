@@ -14,9 +14,9 @@ export const authOptions: NextAuthOptions = {
       name: useSecureCookies ? `__Secure-next-auth.session-token` : `next-auth.session-token`,
       options: {
         httpOnly: true,
-        sameSite: 'none',
+        sameSite: useSecureCookies ? 'none' : 'lax',
         path: '/',
-        secure: true,
+        secure: useSecureCookies,
       }
     }
   },

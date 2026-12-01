@@ -9,8 +9,42 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
 
 export const metadata: Metadata = {
-  title: "Codeship | Auto-Push LeetCode to GitHub",
-  description: "A powerful browser extension that automatically pushes your accepted LeetCode solutions directly to your GitHub repository.",
+  title: "Codeship | Auto Push LeetCode to GitHub",
+  description: "The ultimate browser extension to auto push LeetCode to GitHub. Automatically sync your LeetCode solutions to your GitHub repository and broadcast to LinkedIn.",
+  keywords: [
+    "auto push leetcode to github",
+    "leetcode to github extension",
+    "leetcode github sync",
+    "automate leetcode",
+    "codeship",
+    "leetcode portfolio"
+  ],
+  authors: [{ name: "Codeship" }],
+  openGraph: {
+    title: "Codeship | Auto Push LeetCode to GitHub",
+    description: "The ultimate browser extension to auto push LeetCode to GitHub. Sync your solutions and build your engineering portfolio.",
+    url: "https://codeship-bay.vercel.app",
+    siteName: "Codeship",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Codeship | Auto Push LeetCode to GitHub",
+    description: "The ultimate browser extension to auto push LeetCode to GitHub. Sync your solutions and build your engineering portfolio.",
+    creator: "@codeship",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

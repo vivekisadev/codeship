@@ -983,6 +983,38 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Community Problem Library & Top-3 Solutions */}
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="glass-panel"
+          style={{
+            marginTop: "60px",
+            padding: "40px 32px",
+            borderRadius: "24px",
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "24px",
+          }}
+        >
+          <div style={{ maxWidth: "600px" }}>
+            <h2 className="display-font" style={{ fontSize: "1.85rem", fontWeight: "700", marginBottom: "10px" }}>
+              Explore Top-3 Optimal Solutions
+            </h2>
+            <p style={{ color: "var(--text-secondary)", fontSize: "1rem", lineHeight: "1.6" }}>
+              Codeship automatically clusters identical and structurally similar submissions across
+              engineers and surfaces only the top 3 highest-performing solutions for every problem.
+            </p>
+          </div>
+          <Link href="/problems" className="btn-primary" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            Browse Problems <ArrowRight size={16} />
+          </Link>
+        </motion.section>
+
         {/* Footer */}
         <footer
           style={{
@@ -1037,6 +1069,12 @@ export default function Home() {
               fontSize: "0.875rem",
             }}
           >
+            <Link
+              href="/problems"
+              style={{ color: "var(--text-primary)", textDecoration: "none" }}
+            >
+              Problems
+            </Link>
             <Link
               href="/docs"
               style={{ color: "var(--text-primary)", textDecoration: "none" }}

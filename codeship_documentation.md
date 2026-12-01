@@ -1364,3 +1364,19 @@ The toast works identically regardless of LeetCode's theme (light/dark) or any U
 This gives me remote debugging capability without any external logging infrastructure (no Sentry, no LogRocket). The log buffer is in-memory (not persisted), which is a deliberate trade-off — it captures logs from the current Service Worker session, which is exactly the window that matters for diagnosing active issues.
 
 ---
+
+
+---
+
+## Solution Similarity Analysis & Top-3 Problems Library
+
+Codeship includes a **Community Problem Library** (`/problems` and `/problems/[slug]`) powered by **Solution Similarity Clustering** and **Performance-Based Top-3 Ranking**:
+
+- **Database Models (`prisma/schema.prisma`)**:
+  - `Problem`: Tracks `titleSlug`, `title`, `difficulty`, and `totalAccepted` across all synced submissions.
+  - `TopSolution`: Stores up to 3 distinct, highest-performing solutions per problem with `normalizedHash`, `similarityCount`, `runtimeMs`, `memoryMb`, `performanceScore`, `code`, `language`, and `authorName`.
+- **Similarity & Ranking Engine (`src/lib/similarity.ts`)**:
+  1. **Normalization**: Strips single/multi-line comments and normalizes whitespace (`normalizeCode`) to compute a structural `normalizedHash`.
+  2. **Jaccard Clustering**: Computes 3-shingle token Jaccard similarity (`computeCodeSimilarity`); solutions with similarity `>= 0.85` increment `similarityCount` on the matching pattern rather than duplicating the Top-3 list.
+  3. **Effectiveness Score & Auto-Upgrade**: Computes `performanceScore = 10000 / (runtimeMs + 5) + 1000 / (memoryMb + 1)`. Faster/leaner submissions upgrade an existing cluster or replace Rank #3 when a new distinct pattern scores higher.
+- **Dashboard Featured Notification**: When a user's solution is ranked in a problem's Top 3 on `/problems`, `DashboardPage` queries `prisma.topSolution` and displays a highlighted **Featured on Problems Leaderboard** banner in `DashboardClientUI` with direct links to `/problems/[slug]`.

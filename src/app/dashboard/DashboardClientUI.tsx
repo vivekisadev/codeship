@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Settings, ExternalLink, Zap, Flame, CodeSquare, RefreshCw, LogOut } from "lucide-react";
+import { Settings, ExternalLink, Zap, Flame, CodeSquare, RefreshCw, LogOut, Trophy } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { WelcomeToast } from "@/components/WelcomeToast";
 import { Navbar } from "@/components/Navbar";
@@ -13,18 +13,21 @@ import { useState, useEffect } from "react";
 const calculateStreak = (submissions: any[]) => {
   if (!submissions || submissions.length === 0) return 0;
   
-  // Normalize to unique local midnight Date objects, sorted newest first
-  const dates = [...new Set(submissions.map(s => new Date(s.createdAt).toDateString()))]
-    .map(d => new Date(d))
+  // LeetCode resets at 00:00 UTC. Convert timestamps to UTC date strings (YYYY-MM-DD).
+  const dates = [...new Set(submissions.map(s => {
+    return new Date(s.createdAt).toISOString().split('T')[0];
+  }))]
+    .map(d => new Date(d + 'T00:00:00Z'))
     .sort((a, b) => b.getTime() - a.getTime());
 
-  const today = new Date(new Date().toDateString()); // Local midnight today
+  const todayString = new Date().toISOString().split('T')[0];
+  const today = new Date(todayString + 'T00:00:00Z'); // UTC midnight today
   const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1); // Local midnight yesterday
+  yesterday.setUTCDate(yesterday.getUTCDate() - 1); // UTC midnight yesterday
 
   const firstSubDate = dates[0];
 
-  // If latest submission is neither today nor yesterday, streak is broken
+  // If latest submission is neither today nor yesterday (in UTC), streak is broken
   if (firstSubDate.getTime() !== today.getTime() && firstSubDate.getTime() !== yesterday.getTime()) {
     return 0;
   }
@@ -35,7 +38,7 @@ const calculateStreak = (submissions: any[]) => {
   for (const d of dates) {
     if (d.getTime() === expectedDate.getTime()) {
       streak++;
-      expectedDate.setDate(expectedDate.getDate() - 1); // Walk back one calendar day
+      expectedDate.setUTCDate(expectedDate.getUTCDate() - 1); // Walk back one calendar day in UTC
     } else {
       break;
     }
@@ -44,7 +47,17 @@ const calculateStreak = (submissions: any[]) => {
   return streak;
 };
 
-export function DashboardClientUI({ session, user, submissions }: { session: any, user: any, submissions: any[] }) {
+export function DashboardClientUI({
+  session,
+  user,
+  submissions,
+  featuredTopSolutions = [],
+}: {
+  session: any;
+  user: any;
+  submissions: any[];
+  featuredTopSolutions?: any[];
+}) {
   const router = useRouter();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -111,6 +124,61 @@ export function DashboardClientUI({ session, user, submissions }: { session: any
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>Here's your algorithmic progress at a glance.</p>
         </motion.div>
+
+        {featuredTopSolutions.length > 0 && (
+          <motion.div
+            variants={itemVariants}
+            className="glass-panel"
+            style={{
+              padding: '20px 24px',
+              borderRadius: '18px',
+              border: '1px solid rgba(16, 185, 129, 0.3)',
+              background: 'rgba(16, 185, 129, 0.06)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <Trophy size={20} style={{ color: '#10b981' }} />
+                <span style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>
+                  Your solution is featured on the Problems Leaderboard!
+                </span>
+              </div>
+              <Link
+                href="/problems"
+                style={{ fontSize: '0.85rem', fontWeight: 600, color: '#10b981', textDecoration: 'none' }}
+              >
+                Browse All Problems →
+              </Link>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+              {featuredTopSolutions.map((sol: any) => (
+                <Link
+                  key={sol.id}
+                  href={`/problems/${sol.problem.titleSlug}`}
+                  style={{
+                    textDecoration: 'none',
+                    padding: '6px 12px',
+                    borderRadius: '9999px',
+                    border: '1px solid var(--border-subtle)',
+                    background: 'var(--surface-base)',
+                    color: 'var(--text-primary)',
+                    fontSize: '0.82rem',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  <span>{sol.problem.title}</span>
+                  <span style={{ color: '#10b981' }}>{sol.runtimeLabel || sol.language}</span>
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        )}
 
         {/* Metrics Grid */}
         <motion.div variants={itemVariants} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>

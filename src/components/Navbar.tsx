@@ -75,6 +75,32 @@ export function Navbar({ rightContent }: NavbarProps) {
           </span>
         </Link>
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <Link
+            href="/problems"
+            style={{
+              fontSize: "0.9rem",
+              fontWeight: 600,
+              color: "var(--text-secondary)",
+              textDecoration: "none",
+              padding: "6px 10px",
+              borderRadius: "8px",
+            }}
+          >
+            Problems
+          </Link>
+          <Link
+            href="/docs"
+            style={{
+              fontSize: "0.9rem",
+              fontWeight: 600,
+              color: "var(--text-secondary)",
+              textDecoration: "none",
+              padding: "6px 10px",
+              borderRadius: "8px",
+            }}
+          >
+            Docs
+          </Link>
           <ThemeToggle />
           {rightContent}
         </div>
