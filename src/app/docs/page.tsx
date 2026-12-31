@@ -142,7 +142,7 @@ export default function DocsPage() {
                     <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem" }}>
                       Every accepted submission is normalized and checked against existing patterns using SHA-256 structural hashing and 3-shingle token Jaccard similarity (≥ 85%). Identical or similar approaches are clustered together, while the{" "}
                       <Link href="/problems" style={{ color: "var(--text-primary)", textDecoration: "underline" }}>Problems Library</Link>{" "}
-                      retains the Top 3 highest-performing solutions ranked by runtime and memory efficiency—automatically notifying authors on their Dashboard when featured.
+                      retains the Top 3 highest-performing solutions ranked by runtime and memory efficiency, and automatically notifies authors on their Dashboard when featured.
                     </p>
                   </div>
                 </div>
@@ -211,6 +211,29 @@ export default function DocsPage() {
                   Head over to LeetCode, solve a problem, and hit Submit. Once accepted, Codeship handles the rest automatically in the background!
                 </li>
               </ol>
+            </div>
+          </motion.section>
+
+          {/* About the Creator */}
+          <motion.section variants={itemVariants}>
+            <div className="glass-panel" style={{ padding: "28px 32px", borderRadius: "24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
+              <div>
+                <h2 className="display-font" style={{ fontSize: "1.4rem", fontWeight: "700", marginBottom: "6px" }}>
+                  Built by Vivek Kumar Verma
+                </h2>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.98rem", lineHeight: "1.6", margin: 0 }}>
+                  Codeship is designed and maintained by Vivek Kumar Verma to make competitive programming progress visible on GitHub and LinkedIn without manual effort.
+                </p>
+              </div>
+              <a
+                href="https://thisisvivek.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{ display: "inline-flex", alignItems: "center", gap: "8px", textDecoration: "none" }}
+              >
+                Visit thisisvivek.in <ArrowRight size={16} />
+              </a>
             </div>
           </motion.section>
 

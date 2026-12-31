@@ -112,7 +112,7 @@ export default function Home() {
             }}
           >
             Manage algorithms with precision, track solved problems in
-            real-time, and collaborate seamlessly—all in one intuitive extension
+            real-time, and collaborate seamlessly, all in one intuitive extension
             designed for engineers.
           </motion.p>
 
@@ -858,7 +858,7 @@ export default function Home() {
                 "Codeship has been a game changer for my portfolio. Before using
                 it, remembering to copy-paste solutions was chaotic. With
                 Codeship's automated GitHub pushes, I went from an empty repo to
-                a highly active open-source profile—without adding any
+                a highly active open-source profile without adding any
                 operational headaches."
               </p>
             </div>
@@ -904,7 +904,7 @@ export default function Home() {
                 }}
               >
                 Manage algorithms with precision, track solved problems in
-                real-time, and collaborate seamlessly—all in one intuitive
+                real-time, and collaborate seamlessly, all in one intuitive
                 extension.
               </p>
               <div
@@ -1057,7 +1057,7 @@ export default function Home() {
                 lineHeight: "1.5",
               }}
             >
-              Our mission is to offer engineers a better portfolio experience.
+              Our mission is to help engineers turn daily problem solving into a real portfolio.
             </p>
             <p
               style={{
@@ -1066,7 +1066,7 @@ export default function Home() {
                 marginTop: "4px",
               }}
             >
-              Made by{" "}
+              Built by{" "}
               <a
                 href="https://thisisvivek.in"
                 target="_blank"
@@ -1077,8 +1077,9 @@ export default function Home() {
                   fontWeight: 600,
                 }}
               >
-                Vivek
-              </a>
+                Vivek Kumar Verma
+              </a>{" "}
+              (thisisvivek.in)
             </p>
           </div>
 

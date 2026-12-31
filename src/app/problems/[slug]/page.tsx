@@ -25,13 +25,13 @@ export async function generateMetadata({
   const description = `Explore the Top 3 most effective ${problem.difficulty} solutions for ${problem.title} (${problem.totalAccepted} accepted submissions analyzed on Codeship).`;
 
   return {
-    title: `${problem.title} — Top 3 Solutions`,
+    title: `${problem.title}: Top 3 Solutions`,
     description,
     alternates: {
       canonical: `/problems/${slug}`,
     },
     openGraph: {
-      title: `${problem.title} — Top 3 Solutions | Codeship`,
+      title: `${problem.title}: Top 3 Solutions | Codeship`,
       description,
       url: `/problems/${slug}`,
       type: "article",

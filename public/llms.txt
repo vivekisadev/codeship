@@ -1,6 +1,6 @@
 # Codeship
 
-> Codeship is a full-stack developer productivity platform and Manifest V3 Chrome Extension that automatically captures accepted LeetCode solutions at the network layer, syncs code and documentation to GitHub, renders themed code snapshots, broadcasts milestones to LinkedIn, and ranks the Top 3 most effective solutions per problem using similarity clustering.
+> Codeship is a developer productivity platform and Manifest V3 Chrome Extension built by Vivek Kumar Verma (https://thisisvivek.in). It captures accepted LeetCode solutions at the network layer, syncs code and documentation to GitHub, renders themed code snapshots, broadcasts milestones to LinkedIn, and ranks the Top 3 most effective solutions per problem using similarity clustering.
 
 ## Key Pages
 

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Codeship | Auto Push LeetCode to GitHub & Top-3 Solutions — Made by Vivek";
+export const alt = "Codeship | Auto Push LeetCode to GitHub & Top-3 Solutions | Made by Vivek";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

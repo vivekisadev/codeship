@@ -1,6 +1,6 @@
-# Codeship — Full Technical Reference for AI & Search Crawlers
+# Codeship: Full Technical Reference for AI & Search Crawlers
 
-> Codeship (https://codeship-bay.vercel.app) automates the pipeline from solving algorithmic problems on LeetCode to building a verified GitHub portfolio, sharing themed code snapshots on LinkedIn, and curating the Top 3 most effective solutions per problem.
+> Codeship (https://codeship-bay.vercel.app), built by Vivek Kumar Verma (https://thisisvivek.in), automates the pipeline from solving algorithmic problems on LeetCode to building a verified GitHub portfolio, sharing themed code snapshots on LinkedIn, and curating the Top 3 most effective solutions per problem.
 
 ## 1. Chrome Extension Architecture (Manifest V3)
 - **Page Context (`chrome-extension/inject.js`)**: Wraps `window.fetch`, caches `POST /submit/` payloads (`typed_code`, `lang`, `question_id`), and clones `GET /check/` response streams via `response.clone()` to detect `state === "SUCCESS" && status_msg === "Accepted"` without fragile DOM scraping.
