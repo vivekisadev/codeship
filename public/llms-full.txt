@@ -1,0 +1,20 @@
+# Codeship — Full Technical Reference for AI & Search Crawlers
+
+> Codeship (https://codeship-bay.vercel.app) automates the pipeline from solving algorithmic problems on LeetCode to building a verified GitHub portfolio, sharing themed code snapshots on LinkedIn, and curating the Top 3 most effective solutions per problem.
+
+## 1. Chrome Extension Architecture (Manifest V3)
+- **Page Context (`chrome-extension/inject.js`)**: Wraps `window.fetch`, caches `POST /submit/` payloads (`typed_code`, `lang`, `question_id`), and clones `GET /check/` response streams via `response.clone()` to detect `state === "SUCCESS" && status_msg === "Accepted"` without fragile DOM scraping.
+- **Content Script (`chrome-extension/content.js`)**: Bridges `window.postMessage` to `chrome.runtime` and renders a 100% inline-styled glassmorphic toast UI immune to host CSS resets.
+- **Service Worker (`chrome-extension/background.js`)**: Manages a `chrome.offscreen` creation mutex, captures the last 50 console logs in an in-memory ring buffer, and persists failed submissions in `chrome.storage.local` with `chrome.alarms` exponential backoff (1, 2, 4, 8, 16 minutes).
+- **Offscreen Renderer (`chrome-extension/offscreen.html`, `offscreen_core.js`, `offscreen.js`)**: Custom ~200-line character-by-character lexical tokenizer supporting 16 languages and 22 editor themes, captured at 3x resolution via `html2canvas`.
+
+## 2. Backend, Security & Persistence
+- **Framework**: Next.js 16 (App Router) on Vercel Serverless + Edge Runtime (`/api/og`).
+- **Database**: Neon DB Serverless PostgreSQL (`-pooler` PgBouncer) with Prisma ORM v7 (`@prisma/adapter-pg`).
+- **Authentication**: NextAuth.js v4 with `PrismaAdapter`, storing GitHub & LinkedIn OAuth tokens strictly server-side and authenticating extension requests via `HttpOnly`, `SameSite=None`, `Secure` cookies and dynamic CORS origin reflection.
+- **Idempotency**: SHA-256(`code + titleSlug`) prevents duplicate GitHub commits.
+
+## 3. Solution Similarity Analysis & Top-3 Leaderboard
+- **Models**: `Problem` (`titleSlug`, `title`, `difficulty`, `totalAccepted`) and `TopSolution` (`normalizedHash`, `similarityCount`, `runtimeMs`, `memoryMb`, `performanceScore`, `code`, `language`, `authorName`).
+- **Clustering**: `src/lib/similarity.ts` strips comments and whitespace to compute `normalizedHash` plus 3-shingle token Jaccard similarity (`>= 0.85`). Similar patterns increment `similarityCount`; faster/leaner submissions automatically upgrade or replace Rank #3.
+- **UI**: `/problems` and `/problems/[slug]` provide searchable problem browsing, difficulty filtering, and interactive Top-3 code inspection. Authenticated users whose solutions enter a problem's Top 3 receive a featured banner on `/dashboard`.

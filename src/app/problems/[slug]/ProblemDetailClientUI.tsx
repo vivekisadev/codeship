@@ -13,6 +13,7 @@ import {
   Check,
   ExternalLink,
   Code2,
+  BookOpen,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -39,6 +40,10 @@ export interface ProblemDetailDTO {
   difficulty: string;
   totalAccepted: number;
   topSolutions: TopSolutionDTO[];
+  statement?: string;
+  examples?: { input: string; output: string; explanation?: string }[];
+  constraints?: string[];
+  tags?: string[];
 }
 
 const rankLabels = ["Rank #1 • Optimal", "Rank #2 • Runner-Up", "Rank #3 • Alternative"];
@@ -73,7 +78,7 @@ export function ProblemDetailClientUI({ problem }: { problem: ProblemDetailDTO }
         }
       />
 
-      <main className={styles.main}>
+      <main className={styles.main} style={{ maxWidth: "1260px" }}>
         <Link href="/problems" className={styles.backLink}>
           <ArrowLeft size={15} /> Back to Problem Library
         </Link>
@@ -88,6 +93,9 @@ export function ProblemDetailClientUI({ problem }: { problem: ProblemDetailDTO }
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               <h1 className={styles.title}>{problem.title}</h1>
               <Badge variant={diffVariant}>{problem.difficulty}</Badge>
+              {problem.tags?.map((tag) => (
+                <Badge key={tag}>{tag}</Badge>
+              ))}
             </div>
             <p className={styles.subtitle} style={{ marginTop: 6 }}>
               {problem.totalAccepted} accepted submissions analyzed · Retaining the top{" "}
@@ -107,156 +115,223 @@ export function ProblemDetailClientUI({ problem }: { problem: ProblemDetailDTO }
           </a>
         </motion.div>
 
-        {problem.topSolutions.length === 0 ? (
-          <Card className={styles.emptyCard}>
-            <Code2 size={32} style={{ color: "var(--text-tertiary)" }} />
-            <h3>No ranked solutions yet</h3>
-            <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>
-              Submit an accepted solution on LeetCode to populate the Top 3 leaderboard.
-            </p>
-          </Card>
-        ) : (
-          <>
-            <div style={{ marginBottom: 18 }}>
-              <TabsList>
-                {problem.topSolutions.map((sol, idx) => (
-                  <TabsTrigger
-                    key={sol.id}
-                    active={activeIndex === idx}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <Trophy
-                      size={14}
-                      style={{
-                        color:
-                          idx === 0
-                            ? "#f59e0b"
-                            : idx === 1
-                              ? "#94a3b8"
-                              : "#d97706",
-                      }}
-                    />
-                    {rankLabels[idx] || `Rank #${idx + 1}`}
-                    <Badge>{sol.language}</Badge>
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </div>
+        <div className={styles.splitWorkspace}>
+          {/* Left Pane: LeetCode / TakeUForward-style Problem Statement */}
+          <Card>
+            <CardHeader>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <BookOpen size={17} style={{ color: "var(--accent-secondary)" }} />
+                <CardTitle>Problem Description</CardTitle>
+              </div>
+              <CardDescription>Statement, examples, and constraints</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className={styles.statementBox}>
+                <p>
+                  {problem.statement ||
+                    `Solve ${problem.title} optimally and compare your approach against the Top 3 highest-performing distinct patterns captured by Codeship.`}
+                </p>
 
-            <AnimatePresence mode="wait">
-              {activeSolution && (
-                <motion.div
-                  key={activeSolution.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  <Card>
-                    <CardHeader>
-                      <div
-                        style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: 10,
-                        }}
-                      >
+                {problem.examples && problem.examples.length > 0 && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                    <strong style={{ color: "var(--text-primary)", fontSize: "0.86rem" }}>
+                      Examples
+                    </strong>
+                    {problem.examples.map((ex, i) => (
+                      <div key={i} className={styles.exampleCard}>
                         <div>
-                          <CardTitle>
-                            {rankLabels[activeIndex] || `Solution #${activeIndex + 1}`}
-                          </CardTitle>
-                          <CardDescription>
-                            Best implementation contributed by {activeSolution.authorName}
-                          </CardDescription>
+                          <strong>Input:</strong> {ex.input}
                         </div>
-
-                        <Badge variant="indigo">
-                          <Users size={12} /> {activeSolution.similarityCount}{" "}
-                          {activeSolution.similarityCount === 1
-                            ? "submission matched"
-                            : "similar submissions matched"}
-                        </Badge>
+                        <div>
+                          <strong>Output:</strong> {ex.output}
+                        </div>
+                        {ex.explanation && (
+                          <div style={{ color: "var(--text-secondary)", marginTop: 4 }}>
+                            <strong>Explanation:</strong> {ex.explanation}
+                          </div>
+                        )}
                       </div>
-                    </CardHeader>
+                    ))}
+                  </div>
+                )}
 
-                    <CardContent>
-                      <div className={styles.metricsStrip}>
-                        <div className={styles.metricBox}>
-                          <span className={styles.metricLabel}>
-                            <Trophy size={12} /> Effectiveness Score
-                          </span>
-                          <span className={styles.metricValue}>
-                            {activeSolution.performanceScore.toFixed(1)} pts
-                          </span>
-                        </div>
-                        <div className={styles.metricBox}>
-                          <span className={styles.metricLabel}>
-                            <Zap size={12} /> Runtime
-                          </span>
-                          <span className={styles.metricValue}>
-                            {activeSolution.runtimeLabel || "N/A"}
-                          </span>
-                        </div>
-                        <div className={styles.metricBox}>
-                          <span className={styles.metricLabel}>
-                            <HardDrive size={12} /> Memory
-                          </span>
-                          <span className={styles.metricValue}>
-                            {activeSolution.memoryLabel || "N/A"}
-                          </span>
-                        </div>
-                        <div className={styles.metricBox}>
-                          <span className={styles.metricLabel}>
-                            <Code2 size={12} /> Language
-                          </span>
-                          <span className={styles.metricValue}>{activeSolution.language}</span>
-                        </div>
-                      </div>
+                {problem.constraints && problem.constraints.length > 0 && (
+                  <div>
+                    <strong
+                      style={{
+                        color: "var(--text-primary)",
+                        fontSize: "0.86rem",
+                        display: "block",
+                        marginBottom: 8,
+                      }}
+                    >
+                      Constraints
+                    </strong>
+                    <ul className={styles.constraintList}>
+                      {problem.constraints.map((c, i) => (
+                        <li key={i}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
 
-                      <div className={styles.codeFrame}>
-                        <div className={styles.codeToolbar}>
-                          <div className={styles.dots}>
-                            <span className={styles.dot} style={{ background: "#ff5f56" }} />
-                            <span className={styles.dot} style={{ background: "#ffbd2e" }} />
-                            <span className={styles.dot} style={{ background: "#27c93f" }} />
-                            <span
-                              style={{
-                                marginLeft: 10,
-                                fontSize: "0.78rem",
-                                color: "#8b949e",
-                                fontFamily: "monospace",
-                              }}
-                            >
-                              {problem.titleSlug} · {activeSolution.language}
-                            </span>
+          {/* Right Pane: Top-3 Solutions & Code Workspace */}
+          <div>
+            {problem.topSolutions.length === 0 ? (
+              <Card className={styles.emptyCard}>
+                <Code2 size={32} style={{ color: "var(--text-tertiary)" }} />
+                <h3>No ranked solutions yet</h3>
+                <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem" }}>
+                  Submit an accepted solution on LeetCode to populate the Top 3 leaderboard.
+                </p>
+              </Card>
+            ) : (
+              <>
+                <div style={{ marginBottom: 14 }}>
+                  <TabsList>
+                    {problem.topSolutions.map((sol, idx) => (
+                      <TabsTrigger
+                        key={sol.id}
+                        active={activeIndex === idx}
+                        onClick={() => setActiveIndex(idx)}
+                      >
+                        <Trophy
+                          size={14}
+                          style={{
+                            color:
+                              idx === 0
+                                ? "#f59e0b"
+                                : idx === 1
+                                  ? "#94a3b8"
+                                  : "#d97706",
+                          }}
+                        />
+                        {rankLabels[idx] || `Rank #${idx + 1}`}
+                        <Badge>{sol.language}</Badge>
+                      </TabsTrigger>
+                    ))}
+                  </TabsList>
+                </div>
+
+                <AnimatePresence mode="wait">
+                  {activeSolution && (
+                    <motion.div
+                      key={activeSolution.id}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.22 }}
+                    >
+                      <Card>
+                        <CardHeader>
+                          <div
+                            style={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              gap: 10,
+                            }}
+                          >
+                            <div>
+                              <CardTitle>
+                                {rankLabels[activeIndex] || `Solution #${activeIndex + 1}`}
+                              </CardTitle>
+                              <CardDescription>
+                                Best implementation contributed by {activeSolution.authorName}
+                              </CardDescription>
+                            </div>
+
+                            <Badge variant="indigo">
+                              <Users size={12} /> {activeSolution.similarityCount}{" "}
+                              {activeSolution.similarityCount === 1
+                                ? "submission matched"
+                                : "similar submissions matched"}
+                            </Badge>
+                          </div>
+                        </CardHeader>
+
+                        <CardContent>
+                          <div className={styles.metricsStrip}>
+                            <div className={styles.metricBox}>
+                              <span className={styles.metricLabel}>
+                                <Trophy size={12} /> Effectiveness Score
+                              </span>
+                              <span className={styles.metricValue}>
+                                {activeSolution.performanceScore.toFixed(1)} pts
+                              </span>
+                            </div>
+                            <div className={styles.metricBox}>
+                              <span className={styles.metricLabel}>
+                                <Zap size={12} /> Runtime
+                              </span>
+                              <span className={styles.metricValue}>
+                                {activeSolution.runtimeLabel || "N/A"}
+                              </span>
+                            </div>
+                            <div className={styles.metricBox}>
+                              <span className={styles.metricLabel}>
+                                <HardDrive size={12} /> Memory
+                              </span>
+                              <span className={styles.metricValue}>
+                                {activeSolution.memoryLabel || "N/A"}
+                              </span>
+                            </div>
+                            <div className={styles.metricBox}>
+                              <span className={styles.metricLabel}>
+                                <Code2 size={12} /> Language
+                              </span>
+                              <span className={styles.metricValue}>{activeSolution.language}</span>
+                            </div>
                           </div>
 
-                          <Button onClick={handleCopy}>
-                            {copied ? (
-                              <>
-                                <Check size={13} style={{ color: "#10b981" }} /> Copied
-                              </>
-                            ) : (
-                              <>
-                                <Copy size={13} /> Copy Code
-                              </>
-                            )}
-                          </Button>
-                        </div>
+                          <div className={styles.codeFrame}>
+                            <div className={styles.codeToolbar}>
+                              <div className={styles.dots}>
+                                <span className={styles.dot} style={{ background: "#ff5f56" }} />
+                                <span className={styles.dot} style={{ background: "#ffbd2e" }} />
+                                <span className={styles.dot} style={{ background: "#27c93f" }} />
+                                <span
+                                  style={{
+                                    marginLeft: 10,
+                                    fontSize: "0.78rem",
+                                    color: "#8b949e",
+                                    fontFamily: "monospace",
+                                  }}
+                                >
+                                  {problem.titleSlug} · {activeSolution.language}
+                                </span>
+                              </div>
 
-                        <pre className={styles.codePre}>
-                          <code>{activeSolution.code}</code>
-                        </pre>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </>
-        )}
+                              <Button onClick={handleCopy}>
+                                {copied ? (
+                                  <>
+                                    <Check size={13} style={{ color: "#10b981" }} /> Copied
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy size={13} /> Copy Code
+                                  </>
+                                )}
+                              </Button>
+                            </div>
+
+                            <pre className={styles.codePre}>
+                              <code>{activeSolution.code}</code>
+                            </pre>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </>
+            )}
+          </div>
+        </div>
       </main>
     </div>
   );

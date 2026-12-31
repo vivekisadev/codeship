@@ -1059,6 +1059,27 @@ export default function Home() {
             >
               Our mission is to offer engineers a better portfolio experience.
             </p>
+            <p
+              style={{
+                color: "var(--text-tertiary)",
+                fontSize: "0.875rem",
+                marginTop: "4px",
+              }}
+            >
+              Made by{" "}
+              <a
+                href="https://thisisvivek.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: "var(--text-primary)",
+                  textDecoration: "underline",
+                  fontWeight: 600,
+                }}
+              >
+                Vivek
+              </a>
+            </p>
           </div>
 
           <div

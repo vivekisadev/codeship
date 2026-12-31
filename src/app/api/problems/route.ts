@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
+import { SEED_PROBLEMS } from "@/lib/seedProblems";
 
 export async function GET(req: Request) {
   try {
@@ -7,7 +8,7 @@ export async function GET(req: Request) {
     const q = (searchParams.get("q") || "").trim().toLowerCase();
     const difficulty = searchParams.get("difficulty") || "All";
 
-    const problems = await prisma.problem.findMany({
+    const dbProblems = await prisma.problem.findMany({
       where: {
         ...(difficulty !== "All" ? { difficulty } : {}),
         ...(q
@@ -37,7 +38,16 @@ export async function GET(req: Request) {
       orderBy: { updatedAt: "desc" },
     });
 
-    return NextResponse.json({ problems });
+    const filteredSeed = SEED_PROBLEMS.filter((p) => {
+      const matchDiff = difficulty === "All" || p.difficulty === difficulty;
+      const matchQ =
+        !q || p.title.toLowerCase().includes(q) || p.titleSlug.toLowerCase().includes(q);
+      return matchDiff && matchQ;
+    });
+
+    return NextResponse.json({
+      problems: dbProblems.length > 0 ? dbProblems : filteredSeed,
+    });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Failed to load problems";
     return NextResponse.json({ error: message }, { status: 500 });

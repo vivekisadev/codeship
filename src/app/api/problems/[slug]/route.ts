@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "@/lib/db";
+import { findSeedProblem } from "@/lib/seedProblems";
 
 export async function GET(
   _req: Request,
@@ -7,7 +8,7 @@ export async function GET(
 ) {
   try {
     const { slug } = await context.params;
-    const problem = await prisma.problem.findUnique({
+    const dbProblem = await prisma.problem.findUnique({
       where: { titleSlug: slug },
       include: {
         topSolutions: {
@@ -16,6 +17,8 @@ export async function GET(
         },
       },
     });
+
+    const problem = dbProblem ?? findSeedProblem(slug);
 
     if (!problem) {
       return NextResponse.json({ error: "Problem not found" }, { status: 404 });

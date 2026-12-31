@@ -1,0 +1,21 @@
+# Codeship
+
+> Codeship is a full-stack developer productivity platform and Manifest V3 Chrome Extension that automatically captures accepted LeetCode solutions at the network layer, syncs code and documentation to GitHub, renders themed code snapshots, broadcasts milestones to LinkedIn, and ranks the Top 3 most effective solutions per problem using similarity clustering.
+
+## Key Pages
+
+- [Home](https://codeship-bay.vercel.app/): Landing page, feature overview, testimonials, and FAQ.
+- [Community Problem Library](https://codeship-bay.vercel.app/problems): Searchable index of LeetCode problems with Top-3 highest-performing distinct solutions ranked by runtime and memory efficiency.
+- [Documentation](https://codeship-bay.vercel.app/docs): Architecture walkthrough, setup guide, and similarity clustering overview.
+
+## Public API & Machine-Readable Endpoints
+
+- [Problems API](https://codeship-bay.vercel.app/api/problems): Returns JSON list of tracked problems, difficulty, total accepted counts, and Top-3 solution summaries.
+- [Full LLM Context](https://codeship-bay.vercel.app/llms-full.txt): Detailed technical architecture, database schema, and extension pipeline documentation.
+- [Sitemap](https://codeship-bay.vercel.app/sitemap.xml): XML sitemap covering static and dynamic `/problems/[slug]` pages.
+
+## Core Architecture
+
+- **Chrome Extension (Manifest V3)**: Zero-build 4-context architecture (`inject.js` Main World fetch interception, `content.js` inline glassmorphic toast bridge, `background.js` Service Worker with `chrome.alarms` exponential-backoff retry queue, and `offscreen.html` with a custom 16-language tokenizer and `html2canvas` 3x PNG renderer).
+- **Web App & API (Next.js 16 App Router)**: Deployed on Vercel with Neon DB Serverless PostgreSQL, Prisma ORM v7 (`@prisma/adapter-pg`), NextAuth.js (GitHub & LinkedIn OAuth 2.0), GitHub REST Contents API upserts, and LinkedIn 3-step UGC image publishing.
+- **Solution Similarity & Top-3 Ranking**: Normalizes accepted code and computes 3-shingle token Jaccard similarity (`>= 0.85`) to cluster identical or structurally similar submissions while keeping the Top 3 highest-scoring implementations per problem.
